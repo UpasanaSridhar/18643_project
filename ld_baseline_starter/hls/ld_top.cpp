@@ -1,4 +1,9 @@
+#include "ld_config.hpp"
+#if LD_UKERNEL_OUTER
+#include "ld_microkernel_outer.hpp"
+#else
 #include "ld_microkernel.hpp"
+#endif
 // Vitis HLS top-level: calculate the complete loci-by-loci LD count matrix.
 // `haplotypes` is a pre-packed, locus-major [loci][WORDS] buffer, where
 // WORDS = ceil(LD_MAX_K / 64); unused words and tail bits must be zero.

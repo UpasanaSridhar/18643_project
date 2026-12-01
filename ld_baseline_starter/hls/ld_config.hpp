@@ -15,6 +15,10 @@
 #ifndef LD_POP_WIDTH
 #define LD_POP_WIDTH 64
 #endif
+// 0: serial i-j-k microkernel; 1: outer-product k-(i,j) microkernel.
+#ifndef LD_UKERNEL_OUTER
+#define LD_UKERNEL_OUTER 0
+#endif
 #if LD_MR < 1 || LD_NR < 1 || LD_MAX_K < 1 || LD_MAX_LOCI < 1
 #error "LD_MR, LD_NR, LD_MAX_K and LD_MAX_LOCI must be positive"
 #endif

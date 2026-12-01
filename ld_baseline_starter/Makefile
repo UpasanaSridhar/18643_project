@@ -5,7 +5,7 @@ OPENCL_ROOT ?= /usr
 .PHONY: all test sweep quickld-generated clean FORCE
 all: test_hls
 
-test_hls: src/ld.cpp src/test_hls.cpp include/ld.hpp hls/ld_top.cpp hls/ld_microkernel.hpp hls/ld_config.hpp FORCE
+test_hls: src/ld.cpp src/test_hls.cpp include/ld.hpp hls/ld_top.cpp hls/ld_microkernel.hpp hls/ld_microkernel_outer.hpp hls/ld_config.hpp FORCE
 	$(CXX) $(CXXFLAGS) $(LD_PARAMS) -Iinclude src/ld.cpp src/test_hls.cpp hls/ld_top.cpp -o $@
 
 test_fpga: src/ld.cpp src/test_fpga.cpp include/ld.hpp include/vcf_loader.hpp hls/ld_config.hpp FORCE
