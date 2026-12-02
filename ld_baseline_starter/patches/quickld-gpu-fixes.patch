@@ -1,0 +1,147 @@
+diff --git a/src/correlator/Makefile b/src/correlator/Makefile
+index 0bb98d2..5527db0 100644
+--- a/src/correlator/Makefile
++++ b/src/correlator/Makefile
+@@ -21,8 +21,16 @@ EXECNAME = qLD-compute
+ BLIS_LIB = ../../blis/blis/lib/libblis.a
+ BLIS_INC = ../../blis/blis/include/blis
+ 
++# OpenCL: default to the CUDA toolkit's headers/ICD loader when present
++# (override with `make CUDA_HOME=...` or by setting CL_INC/CL_LIB).
++CUDA_HOME ?= /usr/local/cuda
++ifneq ($(wildcard $(CUDA_HOME)/include/CL/cl.h),)
++CL_LIB = -L$(CUDA_HOME)/lib64 -Wl,-rpath,$(CUDA_HOME)/lib64 -lOpenCL
++CL_INC = $(CUDA_HOME)/include
++else
+ CL_LIB = -lOpenCL
+ CL_INC = # In case you need to include CL directory, do it here
++endif
+ 
+ SRC = $(filter-out $(SOURCE)/*_gpu.c, $(wildcard $(SOURCE)/*.c))
+ 
+diff --git a/src/correlator/src/correlate_IOx32.c b/src/correlator/src/correlate_IOx32.c
+index 32d4a74..742297c 100644
+--- a/src/correlator/src/correlate_IOx32.c
++++ b/src/correlator/src/correlate_IOx32.c
+@@ -118,12 +118,20 @@ int writeMDF_x32(table_x32 *tableData,
+         tempVar=(uint64to32)strtoul(helperData->word,
+                                     &strtoul_ptr,
+                                     10);
+-        tableData->SNPtable[tableData->tableIndex*
+-                            tableData->compSize+
+-                            tableData->compIndex++]=tempVar.u32[0];
+-        tableData->SNPtable[tableData->tableIndex*
+-                            tableData->compSize+
+-                            tableData->compIndex++]=tempVar.u32[1];
++        // MDF words are 64-bit with the first sample in the MSB. Store the
++        // high half first so the x32 layout matches compressSnip_x32, and
++        // never write past compSize: when the sample count needs an odd
++        // number of 32-bit words, the final low half is only padding, while
++        // the final high half holds real samples.
++        uint64_t word64=(uint64_t)tempVar.u64;
++        if(tableData->compIndex < (unsigned int)tableData->compSize)
++            tableData->SNPtable[tableData->tableIndex*
++                                tableData->compSize+
++                                tableData->compIndex++]=(inputDataType_x32)(word64 >> 32);
++        if(tableData->compIndex < (unsigned int)tableData->compSize)
++            tableData->SNPtable[tableData->tableIndex*
++                                tableData->compSize+
++                                tableData->compIndex++]=(inputDataType_x32)word64;
+         if(eol == 1)
+             break;
+     }
+diff --git a/src/correlator/src/correlate_function.c b/src/correlator/src/correlate_function.c
+index 23ff7e5..c0f00ba 100644
+--- a/src/correlator/src/correlate_function.c
++++ b/src/correlator/src/correlate_function.c
+@@ -52,7 +52,7 @@ void correlate_function(threadData_t *threadData)
+ 
+     int chunk=threadData->task_count/threadData->threadTOTAL;
+     int start=threadData->threadID*chunk;
+-    int end=(threadData->threadID == threadData->threadTOTAL 
++    int end=(threadData->threadID == threadData->threadTOTAL-1
+              ? threadData->task_count
+              : (threadData->threadID+1)*chunk);
+ 
+diff --git a/src/correlator/src/correlate_function_gpu.c b/src/correlator/src/correlate_function_gpu.c
+index f183d84..4a4e90e 100644
+--- a/src/correlator/src/correlate_function_gpu.c
++++ b/src/correlator/src/correlate_function_gpu.c
+@@ -54,9 +54,9 @@ void correlate_function_gpu(threadData_t *threadData)
+ 
+     int chunk=threadData->task_count/threadData->threadTOTAL;
+     int start=threadData->threadID*chunk;
+-    int end=(threadData->threadID == threadData->threadTOTAL 
+-             ? threadData->task_count-1 
+-             : (threadData->threadID+1)*chunk-1);
++    int end=(threadData->threadID == threadData->threadTOTAL-1
++             ? threadData->task_count
++             : (threadData->threadID+1)*chunk);
+ 
+     while(1)
+     {
+diff --git a/src/correlator/src/gemm_gpu.c b/src/correlator/src/gemm_gpu.c
+index 35dbf97..11b1fc5 100644
+--- a/src/correlator/src/gemm_gpu.c
++++ b/src/correlator/src/gemm_gpu.c
+@@ -17,6 +17,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
+ */
+ #ifdef GPU
+ #define EXTERN_GPU
++#include <unistd.h>
++#include <string.h>
+ 
+ #include "../include/header.h"
+ #include "../include/gemm_gpu.h"
+@@ -196,7 +198,11 @@ static void create_program_with_source(cl_program *program,
+     int err;
+ 
+     program_handle=fopen(program_file, "r");
+-    //assert(program_handle);
++    if(!program_handle)
++    {
++        fprintf(stderr, "qLD-compute: cannot open OpenCL kernel `%s`\n", program_file);
++        exit(1);
++    }
+     fseek(program_handle, 0, SEEK_END);
+     program_size=ftell(program_handle);
+     rewind(program_handle);
+@@ -328,10 +334,35 @@ void gpu_init(void)
+     context=clCreateContext(NULL, 1, &devices[0], NULL, NULL, &err);
+     printCLErr(err,__LINE__,__FILE__);
+ 
+-    create_program_with_source(&program, &context, PROGRAM_FILE);
++    // Locate the kernel relative to the qLD-compute executable
++    // (<root>/bin/qLD-compute -> <root>/bin/gpu_kernel/blislike.cl), so -gpu
++    // works from any working directory. The kernel includes
++    // "bin/gpu_kernel/blislike.h", hence -I <root>. Fall back to the
++    // historical cwd-relative path if /proc/self/exe is unavailable.
++    char program_path[4096]=PROGRAM_FILE;
++    char options[4096+64]="-cl-mad-enable";
++    char exe_path[4096];
++    ssize_t exe_len=readlink("/proc/self/exe", exe_path, sizeof(exe_path)-1);
++    if(exe_len > 0)
++    {
++        exe_path[exe_len]='\0';
++        char *slash=strrchr(exe_path, '/');
++        if(slash)
++        {
++            *slash='\0'; // exe_path = <root>/bin
++            snprintf(program_path, sizeof(program_path), "%s/gpu_kernel/blislike.cl",
++                     exe_path);
++            slash=strrchr(exe_path, '/');
++            if(slash)
++                *slash='\0'; // exe_path = <root>
++            if(access(program_path, R_OK) == 0)
++                snprintf(options, sizeof(options), "-cl-mad-enable -I %s", exe_path);
++            else
++                strcpy(program_path, PROGRAM_FILE);
++        }
++    }
+ 
+-    // add any kernel compiler options to this string
+-    const char* options="-cl-mad-enable";
++    create_program_with_source(&program, &context, program_path);
+     err=clBuildProgram(program, 1, &devices[0], options, NULL, NULL);
+     // print build errors
+     if(err != CL_SUCCESS)

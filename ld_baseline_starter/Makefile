@@ -2,7 +2,7 @@ CXX ?= g++
 CXXFLAGS ?= -O2 -std=c++17 -Wall -Wextra -Wno-unknown-pragmas
 LD_PARAMS ?=
 OPENCL_ROOT ?= /usr
-.PHONY: all test sweep quickld-generated clean FORCE
+.PHONY: all test  sweep quickld-generated quickld-generated-gpu clean FORCE
 all: test_hls
 
 test_hls: src/ld.cpp src/test_hls.cpp include/ld.hpp hls/ld_top.cpp hls/ld_microkernel.hpp hls/ld_config.hpp FORCE
@@ -26,6 +26,9 @@ test: test_hls
 quickld-generated:
 	bash scripts/run_quickld_generated.sh
 
+quickld-generated-gpu:
+	bash scripts/run_quickld_generated.sh 10 10 17 quickld_generated_gpu gpu
+
 sweep:
 	@set -e; for shape in '2 2' '4 4' '3 5'; do \
 	  set -- $$shape; \
@@ -34,5 +37,6 @@ sweep:
 	    ./test_hls 10 10 17; ./test_hls 10 65 17; ./test_hls 11 128 23; \
 	  done; \
 	done
+
 clean:
 	rm -f test_hls test_quickLD test_fpga test_fpga_inline generate_hls_vcf

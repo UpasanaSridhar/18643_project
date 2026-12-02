@@ -7,6 +7,11 @@ loci=${1:-10}
 haplotypes=${2:-10}
 seed=${3:-17}
 output_dir=${4:-"$root/quickld_generated"}
+backend=${5:-blis}  # blis (CPU) or gpu (OpenCL)
+case "$backend" in
+    blis|gpu) ;;
+    *) echo "backend must be 'blis' or 'gpu', got '$backend'" >&2; exit 2 ;;
+esac
 
 # qLD-parse-VCF returns 1 after successfully writing its parts. Treat that
 # documented-in-practice status as success while preserving real failures.
@@ -24,7 +29,7 @@ for executable in "$quickld/bin/qLD-parse-VCF" \
                   "$quickld/bin/qLD-parse-2MDF" \
                   "$quickld/bin/qLD-compute"; do
     if [[ ! -x "$executable" ]]; then
-        echo "quickLD is not built. Run: (cd \"$quickld\" && ./install_blis && ./config install blis)" >&2
+        echo "quickLD is not built. Run: (cd \"$quickld\" && ./install_blis && ./config install full)" >&2
         exit 2
     fi
 done
@@ -42,6 +47,6 @@ report="$output_dir/quickld_report.txt"
 run_quickld "$quickld/bin/qLD-parse-VCF" -input "$vcf" -output "$parsed" -size 1 -chrom HLS
 run_quickld "$quickld/bin/qLD-parse-2MDF" -input "$parsed" -output "$mdf" -ploidy haploid -seed "$seed"
 run_quickld "$quickld/bin/qLD-compute" -input "$mdf" -output "$report" -ploidy haploid \
-    -mdf -blis -threads 1 -r2limit 0
+    -mdf "-$backend" -threads 1 -r2limit 0
 
-echo "quickLD report: $report"
+echo "quickLD ($backend) report: $report"
