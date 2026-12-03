@@ -48,10 +48,10 @@ void ld_bitserial_tile(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
     static_assert(64 % CHAINS == 0, "BS_CHAINS must divide 64");
     constexpr int SLICES_PER_WORD = 64 / CHAINS;
 
-    // Mask the last partial word
-    const int last_word = (samples - 1) / 64;
-    const int tail = samples % 64;
-    const uint64_t tail_mask = tail ? ((uint64_t(1) << tail) - 1ULL) : ~uint64_t(0);
+    // Mask for the last (possibly partial) slice since it's cheaper than a whole word
+    const int tail = samples % CHAINS;
+    const bits_t last_mask = tail ? low_bits((uint64_t(1) << tail) - 1ULL)
+                                  : low_bits(~uint64_t(0));
 
     // Parallel-In, Serial-Out shift regs
     uint64_t piso_a[MR], piso_b[NR];
@@ -101,10 +101,17 @@ void ld_bitserial_tile(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
     // https://docs.amd.com/r/en-US/ug1399-vitis-hls/Loop_tripcount
     constexpr int MAX_CYCLES = (ld_cfg::MAX_K + CHAINS - 1) / CHAINS + MR + NR - 2;
 
-    const int slices = (samples + CHAINS - 1) / CHAINS;
-    const int cycles = slices + MR + NR - 2;
+    // Use as few bits as possible for the loop counter
+#ifdef LD_BS_HAVE_AP_INT
+    typedef ap_uint<ceil_log2(MAX_CYCLES + 1)> cyc_t;
+#else
+    typedef int cyc_t;
+#endif
+    const cyc_t slices = (samples + CHAINS - 1) / CHAINS;
+    const cyc_t last_slice = slices - 1;
+    const cyc_t cycles = slices + (MR + NR - 2);
 
-    for (int t = 0; t < cycles; ++t) {
+    for (cyc_t t = 0; t < cycles; ++t) {
         #pragma HLS PIPELINE II=1
         #pragma HLS LOOP_TRIPCOUNT min=1 max=MAX_CYCLES
 
@@ -123,21 +130,14 @@ void ld_bitserial_tile(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
         const int w = t / SLICES_PER_WORD;
         for (int i = 0; i < MR; ++i) {
             #pragma HLS UNROLL
-            uint64_t word = piso_a[i];
-            if (load) {
-                word = a[i][w];
-                if (w == last_word) word &= tail_mask;
-            }
+            const uint64_t word = load ? a[i][w] : piso_a[i];
             src_a[i] = active ? low_bits(word) : bits_t(0);
+            if (t == last_slice) src_a[i] &= last_mask;
             piso_a[i] = (CHAINS == 64) ? 0 : (word >> (CHAINS % 64));
         }
         for (int j = 0; j < NR; ++j) {
             #pragma HLS UNROLL
-            uint64_t word = piso_b[j];
-            if (load) {
-                word = b[j][w];
-                if (w == last_word) word &= tail_mask;
-            }
+            const uint64_t word = load ? b[j][w] : piso_b[j];
             src_b[j] = active ? low_bits(word) : bits_t(0);
             piso_b[j] = (CHAINS == 64) ? 0 : (word >> (CHAINS % 64));
         }
@@ -178,10 +178,10 @@ void ld_bitserial_tile(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
                 #pragma HLS UNROLL
                 const bits_t a_in = (j == 0) ? feed_a[i] : a_reg[i][j - 1];
                 const bits_t b_in = (i == 0) ? feed_b[j] : b_reg[i - 1][j];
+                const bits_t hit = a_in & b_in;
                 for (int ch = 0; ch < CHAINS; ++ch) {
                     #pragma HLS UNROLL
-                    if (bit_of(a_in, ch) && bit_of(b_in, ch))
-                        acc[i][j][ch] = acc[i][j][ch] + 1;
+                    acc[i][j][ch] += chain_cnt_t(bit_of(hit, ch));
                 }
                 a_reg[i][j] = a_in;
                 b_reg[i][j] = b_in;
