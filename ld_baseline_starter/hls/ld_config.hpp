@@ -17,13 +17,13 @@
 #endif
 // Bit-serial kernel parameters
 #ifndef LD_BS_MR
-#define LD_BS_MR 4
+#define LD_BS_MR 16
 #endif
 #ifndef LD_BS_NR
-#define LD_BS_NR 4
+#define LD_BS_NR 16
 #endif
 #ifndef LD_BS_CHAINS
-#define LD_BS_CHAINS 4
+#define LD_BS_CHAINS 1
 #endif
 #if LD_MR < 1 || LD_NR < 1 || LD_MAX_K < 1 || LD_MAX_LOCI < 1
 #error "LD_MR, LD_NR, LD_MAX_K and LD_MAX_LOCI must be positive"

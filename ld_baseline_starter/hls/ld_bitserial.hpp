@@ -97,9 +97,10 @@ void ld_bitserial_tile(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
             }
         }
 
-    // Needed by the LOOP_TRIPCOUNT below
+    // Needed by the LOOP_TRIPCOUNT and ap_uint
     // https://docs.amd.com/r/en-US/ug1399-vitis-hls/Loop_tripcount
     constexpr int MAX_CYCLES = (ld_cfg::MAX_K + CHAINS - 1) / CHAINS + MR + NR - 2;
+    (void)MAX_CYCLES;
 
     // Use as few bits as possible for the loop counter
 #ifdef LD_BS_HAVE_AP_INT
