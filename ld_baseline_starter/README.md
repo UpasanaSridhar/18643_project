@@ -125,7 +125,26 @@ make quickld-generated
 # or: bash scripts/run_quickld_generated.sh 10 65 17 output_directory
 ```
 
-The script creates `hls_generated.vcf`, parses it to MDF, runs the BLIS CPU
-backend with `-r2limit 0`, and writes `quickld_report.txt` in the chosen output
-directory. Reuse a fresh output directory on repeated runs: upstream quickLD
-renames existing parsed/MDF directories rather than overwriting them.
+The script creates `hls_generated.vcf`, parses it to MDF, and runs the BLIS CPU
+backend with `-r2limit 0`. It writes pairwise `p(1)`, `p(2)`, and `p(1 AND 2)`
+values to `quickld_report.txt`; the original QuickLD r² output is kept in
+`quickld_r2_report.txt`. Reuse a fresh output directory on repeated runs:
+upstream quickLD renames existing parsed/MDF directories rather than
+overwriting them.
+
+### Call QuickLD's CPU GEMM directly
+
+`scripts/run_quickld_gemm.sh` compiles and calls QuickLD's `gemm_cpu.c` directly,
+without running its VCF-to-MDF pipeline. Choose a deterministic inline matrix or
+load a haploid VCF/VCF.GZ:
+
+```bash
+bash scripts/run_quickld_gemm.sh --inline [loci] [haplotypes] [seed]
+bash scripts/run_quickld_gemm.sh --vcf path/to/input.vcf.gz
+```
+
+The runner reports one row per locus pair with the marginal probabilities for
+allele `1` at each locus and the joint probability that both are `1`. It checks
+QuickLD's intersection counts against the starter's packed-popcount reference.
+VCF input follows the starter loader's requirements: biallelic haploid `GT`
+calls containing only `0` or `1`.

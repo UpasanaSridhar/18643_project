@@ -13,6 +13,7 @@
 
 struct vcf_matrix {
     std::string chrom;
+    std::string header;
     std::vector<std::string> ids;
     std::size_t loci = 0;
     std::size_t samples = 0;
@@ -62,6 +63,9 @@ inline vcf_matrix load_haploid_vcf(const std::string& path,
         std::string line = text.substr(position, end - position);
         if (!line.empty() && line.back() == '\r') line.pop_back();
         position = end == std::string::npos ? text.size() : end + 1;
+        if (!line.empty() && line[0] == '#') {
+            result.header += line + '\n';
+        }
         if (line.empty() || (line[0] == '#' && line.rfind("#CHROM", 0) != 0)) continue;
 
         const auto fields = vcf_split(line);

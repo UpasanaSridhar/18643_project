@@ -34,6 +34,7 @@ mkdir -p "$output_dir"
 vcf="$output_dir/hls_generated.vcf"
 parsed="$output_dir/parsed_vcf"
 mdf="$output_dir/mdf"
+r2_report="$output_dir/quickld_r2_report.txt"
 report="$output_dir/quickld_report.txt"
 
 # Every HLS bit is represented as one haploid VCF sample, so this works for
@@ -41,7 +42,9 @@ report="$output_dir/quickld_report.txt"
 "$root/generate_hls_vcf" "$loci" "$haplotypes" "$seed" "$vcf"
 run_quickld "$quickld/bin/qLD-parse-VCF" -input "$vcf" -output "$parsed" -size 1 -chrom HLS
 run_quickld "$quickld/bin/qLD-parse-2MDF" -input "$parsed" -output "$mdf" -ploidy haploid -seed "$seed"
-run_quickld "$quickld/bin/qLD-compute" -input "$mdf" -output "$report" -ploidy haploid \
+run_quickld "$quickld/bin/qLD-compute" -input "$mdf" -output "$r2_report" -ploidy haploid \
     -mdf -blis -threads 1 -r2limit 0
+"$root/scripts/run_quickld_gemm.sh" --vcf "$vcf" > "$report"
 
-echo "quickLD report: $report"
+echo "quickLD probability report: $report"
+echo "quickLD r-squared report: $r2_report"
