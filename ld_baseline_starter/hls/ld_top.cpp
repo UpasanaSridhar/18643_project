@@ -43,7 +43,7 @@ extern "C" void ld_top(const uint64_t *haplotypes, uint32_t *counts,
                         ? haplotypes[(j0 + j) * ld_cfg::WORDS + w] : 0;
 
             ld_microkernel<ld_cfg::MR, ld_cfg::NR, ld_cfg::WORDS, ld_cfg::POP_WIDTH>(
-                &a[0][0], &b[0][0], &c[0][0], m, n, samples);
+                a, b, c, m, n, samples);
             for (int i = 0; i < m; ++i)
                 for (int j = 0; j < n; ++j)
                     counts[(i0 + i) * loci + j0 + j] = c[i][j];

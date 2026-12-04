@@ -15,18 +15,18 @@ static inline uint32_t ld_chunk_popcount(uint64_t x) {
 }
 
 template<int MR, int NR, int WORDS, int POP_WIDTH>
-void ld_microkernel(const uint64_t *a, const uint64_t *b,
-                    uint32_t *c, int m, int n, int samples) {
+void ld_microkernel(const uint64_t a[MR][WORDS], const uint64_t b[NR][WORDS],
+                    uint32_t c[MR][NR], int m, int n, int samples) {
     uint64_t local_a[MR][WORDS];
     uint64_t local_b[NR][WORDS];
     #pragma HLS ARRAY_PARTITION variable=local_a complete dim=1
     #pragma HLS ARRAY_PARTITION variable=local_b complete dim=1
     for (int i = 0; i < MR; ++i)
         for (int w = 0; w < WORDS; ++w)
-            local_a[i][w] = a[i * WORDS + w];
+            local_a[i][w] = a[i][w];
     for (int j = 0; j < NR; ++j)
         for (int w = 0; w < WORDS; ++w)
-            local_b[j][w] = b[j * WORDS + w];
+            local_b[j][w] = b[j][w];
 
     for (int i = 0; i < MR; ++i) {
         for (int j = 0; j < NR; ++j) {
@@ -43,7 +43,7 @@ void ld_microkernel(const uint64_t *a, const uint64_t *b,
                     acc += ld_chunk_popcount(x);
                 }
             }
-            c[i * NR + j] = acc;
+            c[i][j] = acc;
         }
     }
 }
