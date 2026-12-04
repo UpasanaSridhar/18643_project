@@ -1,0 +1,306 @@
+================================================================
+== Vivado RTL Synthesis Results
+================================================================
++ General Information:
+    * Date:            Fri Dec 04 16:56:06 EST 2026
+    * Version:         2023.2 (Build 4023990 on Oct 11 2023)
+    * Project:         ld_bs_top
+    * Solution:        hls (Vitis Kernel Flow Target)
+    * Product family:  zynquplus
+    * Target device:   xczu3eg-sbva484-1-i
+
+
+================================================================
+== Run Constraints & Options
+================================================================
++ Design Constraints & Options:
+    * RTL Synthesis target clock:  2 ns
+    * C-Synthesis target clock:    2 ns
+    * C-Synthesis uncertainty:     12%
+
++ RTL Synthesis Options:
+    * config_export -vivado_synth_strategy:     default
+    * config_export -vivado_synth_design_args:  -directive sdx_optimization_effort_high
+
++ Reporting Options:
+    * config_export -vivado_report_level:      2
+    * config_export -vivado_max_timing_paths:  10
+
+
+================================================================
+== RTL Synthesis Resource Summary
+================================================================
+LUT:              10963
+FF:               17688
+DSP:              3
+BRAM:             62
+URAM:             0
+SRL:              755
+
+
+================================================================
+== RTL Synthesis Timing Summary
+================================================================
+* Timing was NOT met
++----------------+-------------+
+| Timing         | Period (ns) |
++----------------+-------------+
+| Target         | 2.000       |
+| Post-Synthesis | 2.301       |
++----------------+-------------+
+
+
+================================================================
+== RTL Synthesis Resources
+================================================================
++---------------------------------------------------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+--------+
+| Name                                                                                        | LUT   | FF    | DSP | BRAM | URAM | SRL | Pragma | Impl | Latency | Variable | Source |
++---------------------------------------------------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+--------+
+| inst                                                                                        | 10963 | 17688 | 3   | 62   |      |     |        |      |         |          |        |
+|   (inst)                                                                                    | 3     | 191   |     |      |      |     |        |      |         |          |        |
+|   control_s_axi_U                                                                           | 339   | 249   |     |      |      |     |        |      |         |          |        |
+|   gmem0_m_axi_U                                                                             | 1004  | 1028  |     | 4    |      |     |        |      |         |          |        |
+|   gmem1_m_axi_U                                                                             | 1162  | 1108  |     | 1    |      |     |        |      |         |          |        |
+|   grp_p_anonymous_namespace_ld_bs_dataflow_fu_170                                           | 8481  | 15112 | 3   | 57   |      |     |        |      |         |          |        |
+|     (grp_p_anonymous_namespace_ld_bs_dataflow_fu_170)                                       |       | 2     |     |      |      |     |        |      |         |          |        |
+|     counts_c_U                                                                              | 71    | 5     |     |      |      |     |        |      |         |          |        |
+|     entry_proc_U0                                                                           | 1     | 1     |     |      |      |     |        |      |         |          |        |
+|     loci_c_U                                                                                | 38    | 66    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_compute_strips_U0                                                 | 7764  | 13796 |     |      |      |     |        |      |         |          |        |
+|       (p_anonymous_namespace_compute_strips_U0)                                             | 373   | 6488  |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_10_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_11_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_12_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_13_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_14_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_15_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_16_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_17_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_18_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_19_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_1_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_20_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_21_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_22_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_23_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_24_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_25_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_26_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_27_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_28_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_29_U | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_2_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_3_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_4_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_5_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_6_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_7_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_8_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_9_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_U    | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_1_U  | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|       p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_U    | 64    | 64    |     |      |      |     |        |      |         |          |        |
+|     p_anonymous_namespace_write_strips_U0                                                   | 592   | 1232  | 3   |      |      |     |        |      |         |          |        |
+|       (p_anonymous_namespace_write_strips_U0)                                               | 332   | 501   |     |      |      |     |        |      |         |          |        |
+|       grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172               | 229   | 697   |     |      |      |     |        |      |         |          |        |
+|         (grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172)           | 11    | 82    |     |      |      |     |        |      |         |          |        |
+|         flow_control_loop_pipe_sequential_init_U                                            | 74    | 2     |     |      |      |     |        |      |         |          |        |
+|         lshr_512ns_9ns_512_4_1_U707                                                         | 144   | 613   |     |      |      |     |        |      |         |          |        |
+|       mul_32s_32s_32_5_1_U714                                                               | 31    | 34    | 3   |      |      |     |        |      |         |          |        |
+|     start_for_p_anonymous_namespace_write_strips_U0_U                                       | 7     | 4     |     |      |      |     |        |      |         |          |        |
+|     strips_U                                                                                | 8     | 6     |     | 57   |      |     |        |      |         |          |        |
++---------------------------------------------------------------------------------------------+-------+-------+-----+------+------+-----+--------+------+---------+----------+--------+
+
+
+================================================================
+== RTL Synthesis Fail Fast
+================================================================
++-----------------------------------------------------------+-----------+--------+--------+
+| Criteria                                                  | Guideline | Actual | Status |
++-----------------------------------------------------------+-----------+--------+--------+
+| LUT                                                       | 70%       | 15.54% | OK     |
+| FD                                                        | 50%       | 12.53% | OK     |
+| LUTRAM+SRL                                                | 25%       | 9.73%  | OK     |
+| CARRY8                                                    | 25%       | 1.85%  | OK     |
+| MUXF7                                                     | 15%       | 1.43%  | OK     |
+| DSP                                                       | 80%       | 0.83%  | OK     |
+| RAMB/FIFO                                                 | 80%       | 14.35% | OK     |
+| DSP+RAMB+URAM (Avg)                                       | 70%       | 7.59%  | OK     |
+| BUFGCE* + BUFGCTRL                                        | 24        | 0      | OK     |
+| DONT_TOUCH (cells/nets)                                   | 0         | 0      | OK     |
+| MARK_DEBUG (nets)                                         | 0         | 0      | OK     |
+| Control Sets                                              | 1323      | 173    | OK     |
+| Average Fanout for modules > 100k cells                   | 4         | 2.95   | OK     |
+| Max Average Fanout for modules > 100k cells               | 4         | 0      | OK     |
+| Non-FD high fanout nets > 10k loads                       | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| TIMING-6 (No common primary clock between related clocks) | 0         | 0      | OK     |
+| TIMING-7 (No common node between related clocks)          | 0         | 0      | OK     |
+| TIMING-8 (No common period between related clocks)        | 0         | 0      | OK     |
+| TIMING-14 (LUT on the clock tree)                         | 0         | 0      | OK     |
+| TIMING-35 (No common node in paths with the same clock)   | 0         | 0      | OK     |
++-----------------------------------------------------------+-----------+--------+--------+
+| Number of paths above max LUT budgeting (0.350ns)         | 0         | 28     | REVIEW |
+| Number of paths above max Net budgeting (0.239ns)         | 0         | 54     | REVIEW |
++-----------------------------------------------------------+-----------+--------+--------+
+
+
+================================================================
+== RTL Synthesis Timing Paths
+================================================================
+* Timing was NOT met
++--------+--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path   |  SLACK | STARTPOINT PIN                                                                                                                                                                                                                                                      | ENDPOINT PIN                                                                                                                                                                                                                              | LOGIC LEVELS | MAX FANOUT | DATAPATH DELAY | DATAPATH LOGIC | DATAPATH NET |
+|        |        |                                                                                                                                                                                                                                                                     |                                                                                                                                                                                                                                           |              |            |                |          DELAY |        DELAY |
++--------+--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+| Path1  | -0.301 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_reg/C | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/icmp_ln115_reg_25994_reg[0]_fret__4/D |            8 |         18 |          2.282 |          0.565 |        1.717 |
+| Path2  | -0.293 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST/CEP                                                                                               |            5 |         95 |          2.027 |          0.606 |        1.421 |
+| Path3  | -0.293 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_OUTPUT_INST/CEP                                                                                               |            5 |         95 |          2.027 |          0.606 |        1.421 |
+| Path4  | -0.270 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_A_B_DATA_INST/CEB2                                                                                            |            5 |         95 |          2.068 |          0.606 |        1.462 |
+| Path5  | -0.270 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_A_B_DATA_INST/CEB2                                                                                            |            5 |         95 |          2.068 |          0.606 |        1.462 |
+| Path6  | -0.270 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST/CEB2                                                                                            |            5 |         95 |          2.068 |          0.606 |        1.462 |
+| Path7  | -0.245 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_A_B_DATA_INST/CEA2                                                                                            |            5 |         95 |          2.025 |          0.606 |        1.419 |
+| Path8  | -0.245 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_A_B_DATA_INST/CEA2                                                                                            |            5 |         95 |          2.025 |          0.606 |        1.419 |
+| Path9  | -0.245 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST/CEA2                                                                                            |            5 |         95 |          2.025 |          0.606 |        1.419 |
+| Path10 | -0.238 | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]/C                                                                                                                                                       | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST/CEA1                                                                                            |            5 |         95 |          2.019 |          0.606 |        1.413 |
++--------+--------+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+--------------+------------+----------------+----------------+--------------+
+
+    +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+
+    | Path1 Cells                                                                                                                                                                                                                                                                      | Primitive Type    |
+    +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/ap_loop_init_int_reg                | REGISTER.SDR.FDRE |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/t_fu_1840[7]_i_5                    | CLB.LUT.LUT4      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/t_fu_1840[7]_i_2                    | CLB.LUT.LUT6      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/t_fu_1840[7]_i_4                    | CLB.LUT.LUT3      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/t_fu_1840[3]_i_1                    | CLB.LUT.LUT4      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/icmp_ln115_reg_25994[0]_fret__6_i_1 | CLB.LUT.LUT4      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/icmp_ln115_reg_25994[0]_fret__1_i_1 | CLB.LUT.LUT6      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/icmp_ln115_reg_25994[0]_fret__3_i_1 | CLB.LUT.LUT4      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U/icmp_ln115_reg_25994[0]_fret__4_i_1 | CLB.LUT.LUT4      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/icmp_ln115_reg_25994_reg[0]_fret__4                                          | REGISTER.SDR.FDRE |
+    +----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+-------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path2 Cells                                                                                                                             | Primitive Type         |
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                             | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                    | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                        | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                     | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2             | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path3 Cells                                                                                                                             | Primitive Type         |
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                             | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                    | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                        | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                     | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2             | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_OUTPUT_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-----------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path4 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path5 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path6 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path7 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path8 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path9 Cells                                                                                                                               | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | Path10 Cells                                                                                                                              | Primitive Type         |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/loci_1_reg_441_reg[7]                               | REGISTER.SDR.FDRE      |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry_i_7                      | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry                          | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/icmp_ln152_fu_270_p2_carry__0                       | CLB.CARRY.CARRY8       |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/tmp_3_reg_488[0]_i_1        | CLB.LUT.LUT4           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg_i_2               | CLB.LUT.LUT5           |
+    | grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff2_reg/DSP_A_B_DATA_INST | ARITHMETIC.DSP.DSP48E2 |
+    +-------------------------------------------------------------------------------------------------------------------------------------------+------------------------+
+
+
+================================================================
+== RTL Synthesis Vivado Reports
+================================================================
++--------------------------+------------------------------------------------------------------+
+| Report Type              | Report Location                                                  |
++--------------------------+------------------------------------------------------------------+
+| design_analysis          | impl/verilog/report/ld_bs_top_design_analysis_synth.rpt          |
+| failfast                 | impl/verilog/report/ld_bs_top_failfast_synth.rpt                 |
+| timing                   | impl/verilog/report/ld_bs_top_timing_synth.rpt                   |
+| timing_paths             | impl/verilog/report/ld_bs_top_timing_paths_synth.rpt             |
+| utilization              | impl/verilog/report/ld_bs_top_utilization_synth.rpt              |
+| utilization_hierarchical | impl/verilog/report/ld_bs_top_utilization_hierarchical_synth.rpt |
++--------------------------+------------------------------------------------------------------+
+
+

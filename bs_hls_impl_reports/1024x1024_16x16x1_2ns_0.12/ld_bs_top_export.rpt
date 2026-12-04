@@ -1,0 +1,24 @@
+
+
+Implementation tool: Xilinx Vivado v.2023.2
+Project:             ld_bs_top
+Solution:            hls
+Device target:       xczu3eg-sbva484-1-i
+Report date:         Fri Dec 04 16:55:55 EST 2026
+
+#=== Post-Implementation Resource usage ===
+SLICE:            0
+LUT:          10799
+FF:           17805
+DSP:              3
+BRAM:            62
+URAM:             0
+LATCH:            0
+SRL:            676
+CLB:           2277
+
+#=== Final timing ===
+CP required:                     2.000
+CP achieved post-synthesis:      2.301
+CP achieved post-implementation: 1.991
+Timing met

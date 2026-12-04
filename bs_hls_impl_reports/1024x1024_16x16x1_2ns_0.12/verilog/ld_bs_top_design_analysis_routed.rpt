@@ -1,0 +1,96 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2023 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2023.2 (lin64) Build 4029153 Fri Oct 13 20:13:54 MDT 2023
+| Date         : Fri Dec  4 16:55:20 2026
+| Host         : ece024.ece.local.cmu.edu running 64-bit Red Hat Enterprise Linux release 8.10 (Ootpa)
+| Command      : report_design_analysis -file ./report/ld_bs_top_design_analysis_routed.rpt
+| Design       : bd_0_wrapper
+| Device       : xczu3eg
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Report Design Analysis
+
+Table of Contents
+-----------------
+1. Setup Path Characteristics 1-1
+2. Logic Level Distribution
+3. Placer Final Level Congestion Reporting
+4. Router Initial Congestion
+5. SLR Net Crossing Reporting
+
+1. Setup Path Characteristics 1-1
+---------------------------------
+
++---------------------------+---------------------------------------------------------------------------+
+|      Characteristics      |                                  Path #1                                  |
++---------------------------+---------------------------------------------------------------------------+
+| Requirement               | 2.000                                                                     |
+| Path Delay                | 1.872                                                                     |
+| Logic Delay               | 0.724(39%)                                                                |
+| Net Delay                 | 1.148(61%)                                                                |
+| Clock Skew                | -0.011                                                                    |
+| Slack                     | 0.009                                                                     |
+| Clock Uncertainty         | 0.035                                                                     |
+| Clock Relationship        | Safely Timed                                                              |
+| Clock Delay Group         | Same Clock                                                                |
+| Logic Levels              | 6                                                                         |
+| Routes                    | 5                                                                         |
+| Logical Path              | FDRE/C-(4)-LUT4-(1)-CARRY8-CARRY8-LUT6-(2)-LUT6-(6)-LUT6-(2)-FDRE/R       |
+| Start Point Clock         | ap_clk                                                                    |
+| End Point Clock           | ap_clk                                                                    |
+| DSP Block                 | None                                                                      |
+| RAM Registers             | None-None                                                                 |
+| IO Crossings              | 0                                                                         |
+| SLR Crossings             | 0                                                                         |
+| PBlocks                   | 0                                                                         |
+| High Fanout               | 6                                                                         |
+| Dont Touch                | 0                                                                         |
+| Mark Debug                | 0                                                                         |
+| Start Point Pin Primitive | FDRE/C                                                                    |
+| End Point Pin Primitive   | FDRE/R                                                                    |
+| Start Point Pin           | sext_ln95_reg_3419_reg[16]/C                                              |
+| End Point Pin             | ap_sync_reg_grp_p_anonymous_namespace_ld_bs_dataflow_fu_170_ap_done_reg/R |
++---------------------------+---------------------------------------------------------------------------+
+* Bounding box calculated as % of dimensions for the target device (2447, 372)
+
+
+2. Logic Level Distribution
+---------------------------
+
++-----------------+-------------+----+----+-----+-----+-----+----+----+---+---+
+| End Point Clock | Requirement |  0 |  1 |  2  |  3  |  4  |  5 |  6 | 7 | 8 |
++-----------------+-------------+----+----+-----+-----+-----+----+----+---+---+
+| ap_clk          | 2.000ns     | 77 | 76 | 249 | 190 | 340 | 45 | 17 | 5 | 1 |
++-----------------+-------------+----+----+-----+-----+-----+----+----+---+---+
+* Columns represent the logic levels per end point clock
+** Distribution is for top worst 1000 paths
+
+
+3. Placer Final Level Congestion Reporting
+------------------------------------------
+
++-----------+------+-------+--------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+| Direction | Type | Level | Window | Combined LUTs | Avg LUT Input | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL | Cell Names |
++-----------+------+-------+--------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------+
+* No congestion windows are found above level 5
+
+
+4. Router Initial Congestion
+----------------------------
+
++-----------+------+-------+--------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------+-------------+
+| Direction | Type | Level | Window | Combined LUTs | Avg LUT Input | LUT | LUTRAM | Flop | MUXF | RAMB | URAM | DSP | CARRY | SRL | Cell Names | Sub Windows |
++-----------+------+-------+--------+---------------+---------------+-----+--------+------+------+------+------+-----+-------+-----+------------+-------------+
+* No effective congestion windows are found above level 5
+
+
+5. SLR Net Crossing Reporting
+-----------------------------
+
++------------+-----------------------------+
+| Cell Names | Number of Nets crossing SLR |
++------------+-----------------------------+
+* The current part is not an SSI device
+
+

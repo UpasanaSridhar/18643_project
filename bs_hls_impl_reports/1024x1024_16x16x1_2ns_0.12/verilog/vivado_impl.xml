@@ -1,0 +1,334 @@
+<profile>
+<RunData>
+  <RUN_TYPE>impl</RUN_TYPE>
+  <VIVADO_VERSION>v.2023.2</VIVADO_VERSION>
+  <ROOT_MODULE_CELL>bd_0_i/hls_inst</ROOT_MODULE_CELL>
+</RunData>
+<TimingReport>
+  <TargetClockPeriod>2.000</TargetClockPeriod>
+  <AchievedClockPeriod>1.991</AchievedClockPeriod>
+  <CLOCK_NAME>ap_clk</CLOCK_NAME>
+  <CP_FINAL>1.991</CP_FINAL>
+  <CP_ROUTE>1.991</CP_ROUTE>
+  <CP_SYNTH>2.301</CP_SYNTH>
+  <CP_TARGET>2.000</CP_TARGET>
+  <SLACK_FINAL>0.009</SLACK_FINAL>
+  <SLACK_ROUTE>0.009</SLACK_ROUTE>
+  <SLACK_SYNTH>-0.301</SLACK_SYNTH>
+  <TIMING_MET>TRUE</TIMING_MET>
+  <TNS_FINAL>0.000</TNS_FINAL>
+  <TNS_ROUTE>0.000</TNS_ROUTE>
+  <TNS_SYNTH>-4.457</TNS_SYNTH>
+  <WNS_FINAL>0.009</WNS_FINAL>
+  <WNS_ROUTE>0.009</WNS_ROUTE>
+  <WNS_SYNTH>-0.301</WNS_SYNTH>
+</TimingReport>
+<AreaReport>
+  <Resources>
+    <BRAM>62</BRAM>
+    <CLB>2277</CLB>
+    <DSP>3</DSP>
+    <FF>17805</FF>
+    <LATCH>0</LATCH>
+    <LUT>10799</LUT>
+    <SRL>676</SRL>
+    <URAM>0</URAM>
+  </Resources>
+  <AvailableResources>
+    <BRAM>432</BRAM>
+    <CLB>8820</CLB>
+    <DSP>360</DSP>
+    <FF>141120</FF>
+    <LUT>70560</LUT>
+    <URAM>0</URAM>
+  </AvailableResources>
+</AreaReport>
+<RtlModules>
+  <RtlModule CELL="inst" DEPTH="0" FILE_NAME="bd_0_hls_inst_0.v" ORIG_REF_NAME="ld_bs_top" TOP_CELL="bd_0_i/hls_inst/inst">
+    <SubModules count="4">control_s_axi_U gmem0_m_axi_U gmem1_m_axi_U grp_p_anonymous_namespace_ld_bs_dataflow_fu_170</SubModules>
+    <Resources BRAM="62" DSP="3" FF="17805" LUT="10799" LUTRAM="2048" LogicLUT="8075" RAMB18="2" RAMB36="30" SRL="676"/>
+    <LocalResources FF="208" LUT="3" LogicLUT="2" SRL="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/control_s_axi_U" BINDMODULE="ld_bs_top_control_s_axi" DEPTH="1" FILE_NAME="ld_bs_top.v" ORIG_REF_NAME="ld_bs_top_control_s_axi">
+    <Resources FF="249" LUT="334" LogicLUT="334"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem0_m_axi_U" BINDMODULE="ld_bs_top_gmem0_m_axi" DEPTH="1" FILE_NAME="ld_bs_top.v" ORIG_REF_NAME="ld_bs_top_gmem0_m_axi">
+    <Resources BRAM="4" FF="1028" LUT="994" LogicLUT="721" RAMB36="2" SRL="273"/>
+  </RtlModule>
+  <RtlModule CELL="inst/gmem1_m_axi_U" BINDMODULE="ld_bs_top_gmem1_m_axi" DEPTH="1" FILE_NAME="ld_bs_top.v" ORIG_REF_NAME="ld_bs_top_gmem1_m_axi">
+    <Resources BRAM="1" FF="1108" LUT="1097" LogicLUT="754" RAMB18="1" SRL="343"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170" DEPTH="1" FILE_NAME="ld_bs_top.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow">
+    <SubModules count="7">counts_c_U entry_proc_U0 loci_c_U p_anonymous_namespace_compute_strips_U0 p_anonymous_namespace_write_strips_U0 start_for_p_anonymous_namespace_write_strips_U0_U strips_U</SubModules>
+    <Resources BRAM="57" DSP="3" FF="15212" LUT="8401" LUTRAM="2048" LogicLUT="6294" RAMB18="1" RAMB36="28" SRL="59"/>
+    <LocalResources FF="2"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/counts_c_U" BINDMODULE="ld_bs_top_fifo_w64_d3_S" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_fifo_w64_d3_S">
+    <Resources FF="5" LUT="39" LogicLUT="7" SRL="32"/>
+    <LocalResources FF="5" LUT="5" LogicLUT="5"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/entry_proc_U0" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_entry_proc">
+    <Resources FF="1" LUT="1" LogicLUT="1"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/loci_c_U" BINDMODULE="ld_bs_top_fifo_w32_d2_S" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_fifo_w32_d2_S">
+    <Resources FF="66" LUT="38" LogicLUT="38"/>
+    <LocalResources FF="5" LUT="6" LogicLUT="6"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips">
+    <SubModules count="35">grp_ld_bitserial_tile_16_16_2_1_s_fu_1003 grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072 grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931 p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_10_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_11_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_12_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_13_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_14_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_15_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_16_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_17_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_18_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_19_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_1_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_20_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_21_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_22_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_23_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_24_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_25_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_26_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_27_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_28_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_29_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_2_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_3_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_4_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_5_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_6_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_7_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_8_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_9_U p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_U p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_1_U p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_U</SubModules>
+    <Resources FF="13878" LUT="7725" LUTRAM="2048" LogicLUT="5655" SRL="22"/>
+    <LocalResources FF="6516" LUT="372" LogicLUT="372"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_ld_bitserial_tile_16_16_2_1_s">
+    <SubModules count="1">grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556</SubModules>
+    <Resources FF="4865" LUT="4502" LogicLUT="4480" SRL="22"/>
+    <LocalResources FF="13" LUT="11" LogicLUT="11"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556" DEPTH="4" FILE_NAME="ld_bs_top_ld_bitserial_tile_16_16_2_1_s.v" ORIG_REF_NAME="ld_bs_top_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="4852" LUT="4493" LogicLUT="4471" SRL="22"/>
+    <LocalResources FF="4824" LUT="4393" LogicLUT="4371" SRL="22"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_ld_bitserial_tile_16_16_2_1_s_fu_1003/grp_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8_fu_1556/flow_control_loop_pipe_sequential_init_U" BINDMODULE="ld_bs_top_flow_control_loop_pipe_sequential_init" DEPTH="5" FILE_NAME="ld_bs_top_ld_bitserial_tile_16_16_2_1_Pipeline_VITIS_LOOP_115_8.v" ORIG_REF_NAME="ld_bs_top_flow_control_loop_pipe_sequential_init">
+    <Resources FF="28" LUT="101" LogicLUT="101"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9">
+    <SubModules count="17">flow_control_loop_pipe_sequential_init_U sparsemux_33_4_32_1_1_U425 sparsemux_33_4_32_1_1_U426 sparsemux_33_4_32_1_1_U427 sparsemux_33_4_32_1_1_U428 sparsemux_33_4_32_1_1_U429 sparsemux_33_4_32_1_1_U430 sparsemux_33_4_32_1_1_U431 sparsemux_33_4_32_1_1_U432 sparsemux_33_4_32_1_1_U433 sparsemux_33_4_32_1_1_U434 sparsemux_33_4_32_1_1_U435 sparsemux_33_4_32_1_1_U436 sparsemux_33_4_32_1_1_U437 sparsemux_33_4_32_1_1_U438 sparsemux_33_4_32_1_1_U439 sparsemux_33_4_32_1_1_U440</SubModules>
+    <Resources FF="154" LUT="569" LogicLUT="569"/>
+    <LocalResources FF="152" LUT="17" LogicLUT="17"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/flow_control_loop_pipe_sequential_init_U" BINDMODULE="ld_bs_top_flow_control_loop_pipe_sequential_init" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="40" LogicLUT="40"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U425" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U426" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U427" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U428" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U429" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U430" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U431" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U432" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U433" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U434" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U435" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U436" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U437" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U438" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U439" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/sparsemux_33_4_32_1_1_U440" BINDMODULE="ld_bs_top_sparsemux_33_4_32_1_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9.v" ORIG_REF_NAME="ld_bs_top_sparsemux_33_4_32_1_1">
+    <Resources LUT="32" LogicLUT="32"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1">
+    <SubModules count="1">flow_control_loop_pipe_sequential_init_U</SubModules>
+    <Resources FF="295" LUT="234" LogicLUT="234"/>
+    <LocalResources FF="293" LUT="159" LogicLUT="159"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/flow_control_loop_pipe_sequential_init_U" BINDMODULE="ld_bs_top_flow_control_loop_pipe_sequential_init" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1.v" ORIG_REF_NAME="ld_bs_top_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="75" LogicLUT="75"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_10_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_11_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_12_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_13_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_14_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_15_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_16_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_17_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_18_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_19_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_1_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_20_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_21_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_22_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_23_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_24_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_25_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_26_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_27_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_28_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_29_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_2_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_3_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_4_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_5_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_6_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_7_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_8_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_9_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_ZZN12_GLOBAL_N_114compute_stripsEPKmiiRN3hls16stream_of_blocksIA16_A64_7ap_uin_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_1_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/p_anonymous_namespace_compute_strips_unsigned_long_const_int_int_stream_of_block_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_compute_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_compute_strips_p_ZZN12_GLOBAL_N_114compute_stripsEPKmiibkb">
+    <Resources FF="64" LUT="64" LUTRAM="64"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_write_strips">
+    <SubModules count="2">grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172 mul_32s_32s_32_5_1_U714</SubModules>
+    <Resources DSP="3" FF="1250" LUT="586" LogicLUT="581" SRL="5"/>
+    <LocalResources FF="501" LUT="331" LogicLUT="331"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_write_strips.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3">
+    <SubModules count="2">flow_control_loop_pipe_sequential_init_U lshr_512ns_9ns_512_4_1_U707</SubModules>
+    <Resources FF="700" LUT="229" LogicLUT="224" SRL="5"/>
+    <LocalResources FF="85" LUT="11" LogicLUT="6" SRL="5"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172/flow_control_loop_pipe_sequential_init_U" BINDMODULE="ld_bs_top_flow_control_loop_pipe_sequential_init" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3.v" ORIG_REF_NAME="ld_bs_top_flow_control_loop_pipe_sequential_init">
+    <Resources FF="2" LUT="74" LogicLUT="74"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/grp_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3_fu_172/lshr_512ns_9ns_512_4_1_U707" BINDMODULE="ld_bs_top_lshr_512ns_9ns_512_4_1" DEPTH="4" FILE_NAME="ld_bs_top_p_anonymous_namespace_write_strips_Pipeline_VITIS_LOOP_158_3.v" ORIG_REF_NAME="ld_bs_top_lshr_512ns_9ns_512_4_1">
+    <Resources FF="613" LUT="144" LogicLUT="144"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714" BINDMODULE="ld_bs_top_mul_32s_32s_32_5_1" DEPTH="3" FILE_NAME="ld_bs_top_p_anonymous_namespace_write_strips.v" ORIG_REF_NAME="ld_bs_top_mul_32s_32s_32_5_1">
+    <Resources DSP="3" FF="49" LUT="27" LogicLUT="27"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/start_for_p_anonymous_namespace_write_strips_U0_U" BINDMODULE="ld_bs_top_start_for_p_anonymous_namespace_write_strips_U0" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_start_for_p_anonymous_namespace_write_strips_U0">
+    <Resources FF="4" LUT="7" LogicLUT="7"/>
+  </RtlModule>
+  <RtlModule CELL="inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/strips_U" BINDMODULE="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow_strips_RAM_AUTO_1R1W" DEPTH="2" FILE_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow.v" ORIG_REF_NAME="ld_bs_top_p_anonymous_namespace_ld_bs_dataflow_strips_RAM_AUTO_1R1W">
+    <Resources BRAM="57" FF="6" LUT="7" LogicLUT="7" RAMB18="1" RAMB36="28"/>
+    <LocalResources FF="6" LUT="7" LogicLUT="7"/>
+  </RtlModule>
+</RtlModules>
+<TimingPaths>
+  <TPATH DATAPATH_DELAY="1.872" DATAPATH_LOGIC_DELAY="0.724" DATAPATH_NET_DELAY="1.148" ENDPOINT_PIN="bd_0_i/hls_inst/inst/ap_sync_reg_grp_p_anonymous_namespace_ld_bs_dataflow_fu_170_ap_done_reg/R" LOGIC_LEVELS="6" MAX_FANOUT="6" SLACK="0.009" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/sext_ln95_reg_3419_reg[16]/C">
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/sext_ln95_reg_3419_reg[16]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="3027"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_sync_reg_p_anonymous_namespace_compute_strips_U0_ap_ready_i_28" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_sync_reg_p_anonymous_namespace_compute_strips_U0_ap_ready_reg_i_10" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="813"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_sync_reg_p_anonymous_namespace_compute_strips_U0_ap_ready_reg_i_5" PRIMITIVE_TYPE="CLB.CARRY.CARRY8" LINE_NUMBER="813"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_sync_reg_p_anonymous_namespace_compute_strips_U0_ap_ready_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_sync_reg_entry_proc_U0_ap_ready_i_3" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/ap_sync_reg_grp_p_anonymous_namespace_ld_bs_dataflow_fu_170_ap_done_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/ap_sync_reg_grp_p_anonymous_namespace_ld_bs_dataflow_fu_170_ap_done_reg" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="767"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.598" DATAPATH_LOGIC_DELAY="0.374" DATAPATH_NET_DELAY="1.224" ENDPOINT_PIN="bd_0_i/hls_inst/inst/gmem0_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0/ENARDEN" LOGIC_LEVELS="3" MAX_FANOUT="17" SLACK="0.010" STARTPOINT_PIN="bd_0_i/hls_inst/inst/or_ln193_reg_332_reg[0]/C">
+    <CELL  NAME="bd_0_i/hls_inst/inst/or_ln193_reg_332_reg[0]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="817"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/gmem0_m_axi_U/load_unit/buff_rdata/U_fifo_mem/dout_vld_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT3" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/mem_reg_0_i_3" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="456"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/mem_reg_0_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT2" LINE_NUMBER="2757"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/gmem0_m_axi_U/load_unit/buff_rdata/U_fifo_mem/mem_reg_0" PRIMITIVE_TYPE="BLOCKRAM.BRAM.RAMB36E2" LINE_NUMBER="2757"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.950" DATAPATH_LOGIC_DELAY="0.596" DATAPATH_NET_DELAY="1.354" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/div_reg_773_pp0_iter2_reg_reg[2]_fret__0/D" LOGIC_LEVELS="6" MAX_FANOUT="13" SLACK="0.029" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_CS_fsm_reg[58]/C">
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/ap_CS_fsm_reg[58]" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="2588"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/ap_CS_fsm[86]_i_13" PRIMITIVE_TYPE="CLB.LUT.LUT4" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/ap_CS_fsm[86]_i_5" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/ap_CS_fsm[86]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[74]_i_2" PRIMITIVE_TYPE="CLB.LUT.LUT6" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/flow_control_loop_pipe_sequential_init_U/ap_CS_fsm[74]_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT2" LINE_NUMBER="2588"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_133_9_fu_1072/flow_control_loop_pipe_sequential_init_U/div_reg_773_pp0_iter2_reg[2]_fret__0_i_1" PRIMITIVE_TYPE="CLB.LUT.LUT5" LINE_NUMBER="2600"/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_compute_strips_U0/grp_p_anonymous_namespace_compute_strips_Pipeline_VITIS_LOOP_88_1_fu_931/div_reg_773_pp0_iter2_reg_reg[2]_fret__0" PRIMITIVE_TYPE="REGISTER.SDR.FDRE" LINE_NUMBER="2600"/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.908" DATAPATH_LOGIC_DELAY="1.892" DATAPATH_NET_DELAY="0.016" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST/ALU_OUT[0]" LOGIC_LEVELS="3" MAX_FANOUT="1" SLACK="0.036" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_M_DATA_INST/CLK">
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+  </TPATH>
+  <TPATH DATAPATH_DELAY="1.908" DATAPATH_LOGIC_DELAY="1.892" DATAPATH_NET_DELAY="0.016" ENDPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST/ALU_OUT[10]" LOGIC_LEVELS="3" MAX_FANOUT="1" SLACK="0.036" STARTPOINT_PIN="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_M_DATA_INST/CLK">
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_M_DATA_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff0_reg/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_ALU_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+    <CELL  NAME="bd_0_i/hls_inst/inst/grp_p_anonymous_namespace_ld_bs_dataflow_fu_170/p_anonymous_namespace_write_strips_U0/mul_32s_32s_32_5_1_U714/buff1_reg/DSP_OUTPUT_INST" PRIMITIVE_TYPE="ARITHMETIC.DSP.DSP48E2" LINE_NUMBER=""/>
+  </TPATH>
+</TimingPaths>
+<VivadoReportFiles>
+  <ReportFile TYPE="design_analysis" PATH="verilog/report/ld_bs_top_design_analysis_routed.rpt"/>
+  <ReportFile TYPE="failfast" PATH="verilog/report/ld_bs_top_failfast_routed.rpt"/>
+  <ReportFile TYPE="status" PATH="verilog/report/ld_bs_top_status_routed.rpt"/>
+  <ReportFile TYPE="timing" PATH="verilog/report/ld_bs_top_timing_routed.rpt"/>
+  <ReportFile TYPE="timing_paths" PATH="verilog/report/ld_bs_top_timing_paths_routed.rpt"/>
+  <ReportFile TYPE="utilization" PATH="verilog/report/ld_bs_top_utilization_routed.rpt"/>
+  <ReportFile TYPE="utilization_hierarchical" PATH="verilog/report/ld_bs_top_utilization_hierarchical_routed.rpt"/>
+</VivadoReportFiles>
+</profile>
