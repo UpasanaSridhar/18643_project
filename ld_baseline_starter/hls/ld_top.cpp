@@ -12,9 +12,9 @@ extern "C" void ld_top(const uint64_t *haplotypes, uint32_t *counts,
                        int loci, int samples) {
     #pragma HLS INTERFACE m_axi port=haplotypes offset=slave bundle=gmem0
     #pragma HLS INTERFACE m_axi port=counts offset=slave bundle=gmem1
-    #pragma HLS INTERFACE s_axilite port=loci bundle=control
-    #pragma HLS INTERFACE s_axilite port=samples bundle=control
-    #pragma HLS INTERFACE s_axilite port=return bundle=control
+    #pragma HLS INTERFACE s_axilite port=loci
+    #pragma HLS INTERFACE s_axilite port=samples
+    #pragma HLS INTERFACE s_axilite port=return
 
     if (loci < 1 || loci > ld_cfg::MAX_LOCI ||
         samples < 1 || samples > ld_cfg::MAX_K) return;
