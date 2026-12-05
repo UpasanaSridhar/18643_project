@@ -86,8 +86,8 @@ The native test compares the complete HLS LD result's exact intersection counts 
 |---|---:|---|
 | `LD_MR` | 4 | Number of loci in output tile rows |
 | `LD_NR` | 4 | Number of loci in output tile columns |
-| `LD_MAX_K` | 128 | Maximum haplotypes per kernel call; fixes panel stride |
-| `LD_MAX_LOCI` | 1024 | Maximum loci handled by one complete-LD invocation |
+| `LD_MAX_K` | 22592 | Maximum haplotypes per kernel call; fixes panel stride (sized for quickLD's COVID-19 dataset) |
+| `LD_MAX_LOCI` | 8192 | Maximum loci handled by one complete-LD invocation (sized for quickLD's COVID-19 dataset) |
 | `LD_POP_WIDTH` | 64 | Bits counted each reduction step; must divide 64 |
 
 `ld_top(haplotypes, counts, loci, samples)` accepts a pre-packed, locus-major input buffer of shape `loci × WORDS`, where `WORDS = ceil(LD_MAX_K/64)`. The caller must zero unused words and unused bits in the final active word before calling the kernel. It produces a row-major `loci × loci` intersection-count matrix. The HLS top-level performs every `MR × NR` tile iteration and handles only its local final-tile padding; the host makes exactly one kernel call. The kernel calculates integer intersection counts only, not `r²`.
@@ -96,7 +96,8 @@ The native test compares the complete HLS LD result's exact intersection counts 
 
 ```sh
 export LD_PART=xczu3eg-sbva484-1-e
-export LD_MR=4 LD_NR=4 LD_MAX_K=128 LD_POP_WIDTH=64
+# Sizes come from hls/ld_config.hpp; set these only to override them.
+# export LD_MR=4 LD_NR=4 LD_POP_WIDTH=64
 vitis_hls -f hls/run_hls.tcl
 ```
 
@@ -130,3 +131,30 @@ The script creates `hls_generated.vcf`, parses it to MDF, runs the BLIS CPU
 backend with `-r2limit 0`, and writes `quickld_report.txt` in the chosen output
 directory. Reuse a fresh output directory on repeated runs: upstream quickLD
 renames existing parsed/MDF directories rather than overwriting them.
+
+### FPGA on quickLD's COVID-19 test dataset
+
+`test_fpga_covid` runs the FPGA kernel on the dataset used by quickLD's own
+test (`quickLD/test_run`): `quickLD/test_dataset/vcf/test_covid.vcf.gz`. It
+keeps exactly the loci quickLD keeps (single-base REF/ALT, FILTER `PASS`/`.`,
+AF not 0/1, VT=SNP if given, polymorphic), which is 5730 loci x 22554
+haplotypes, and never truncates the input. It checks every count and `r²`
+against the CPU reference and writes `fpga_covid_report.txt` in quickLD's
+report format (`POS2 POS1 ID2 ID1 freq[2] freq[1] LD`, pairs with `r² >= 0.6`,
+the `test_run` threshold).
+
+The kernel capacity in `hls/ld_config.hpp` (`LD_MAX_K=22592`,
+`LD_MAX_LOCI=8192`) already covers the full dataset, so no extra build flags
+are needed for the HLS component or the host:
+
+```bash
+make test_fpga_covid                 # board host (OpenCL)
+./test_fpga_covid ld_top.xclbin quickLD/test_dataset/vcf/test_covid.vcf.gz fpga_covid_report.txt 1 ld_top 0
+make test_fpga_covid_native          # same test, HLS kernel compiled natively
+```
+
+Arguments after the xclbin are optional: VCF, report path, number of timed
+kernel runs (default 1), kernel name, device index. To compare with quickLD,
+match pairs by position (quickLD may list a pair in either order) and compare
+`LD` (`r²`); the `freq` columns can differ by `1 - p`, because quickLD may
+encode the other allele as 1, which does not change `r²`.

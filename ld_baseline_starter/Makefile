@@ -14,6 +14,15 @@ test_fpga: src/ld.cpp src/test_fpga.cpp include/ld.hpp include/vcf_loader.hpp hl
 test_fpga_inline: src/test_fpga_inline.cpp src/ld.cpp include/ld.hpp hls/ld_config.hpp FORCE
 	$(CXX) $(CXXFLAGS) $(LD_PARAMS) -Iinclude -I$(OPENCL_ROOT)/include src/test_fpga_inline.cpp src/ld.cpp -L$(OPENCL_ROOT)/lib -lOpenCL -o $@
 
+# FPGA run on quickLD's COVID-19 test dataset (see src/test_fpga_covid.cpp).
+# The default LD_MAX_K / LD_MAX_LOCI in hls/ld_config.hpp already fit the dataset.
+test_fpga_covid: src/ld.cpp src/test_fpga_covid.cpp include/ld.hpp include/vcf_loader.hpp hls/ld_config.hpp FORCE
+	$(CXX) $(CXXFLAGS) $(LD_PARAMS) -Iinclude -I$(OPENCL_ROOT)/include src/ld.cpp src/test_fpga_covid.cpp -L$(OPENCL_ROOT)/lib -lOpenCL -lz -o $@
+
+# Same test with the HLS kernel compiled natively (C simulation, no board).
+test_fpga_covid_native: src/ld.cpp src/test_fpga_covid.cpp include/ld.hpp include/vcf_loader.hpp hls/ld_top.cpp hls/ld_microkernel.hpp hls/ld_microkernel_outer.hpp hls/ld_config.hpp FORCE
+	$(CXX) $(CXXFLAGS) $(LD_PARAMS) -DLD_NATIVE_KERNEL -Iinclude src/ld.cpp src/test_fpga_covid.cpp hls/ld_top.cpp -lz -o $@
+
 generate_hls_vcf: src/ld.cpp src/generate_hls_vcf.cpp include/ld.hpp hls/ld_config.hpp FORCE
 	$(CXX) $(CXXFLAGS) $(LD_PARAMS) -Iinclude src/ld.cpp src/generate_hls_vcf.cpp -o $@
 
@@ -39,4 +48,4 @@ sweep:
 	done
 
 clean:
-	rm -f test_hls test_quickLD test_fpga test_fpga_inline generate_hls_vcf
+	rm -f test_hls test_quickLD test_fpga test_fpga_inline test_fpga_covid test_fpga_covid_native generate_hls_vcf

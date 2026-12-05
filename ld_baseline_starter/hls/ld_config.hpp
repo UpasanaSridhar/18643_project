@@ -6,11 +6,18 @@
 #ifndef LD_NR
 #define LD_NR 4
 #endif
+// Capacity of the kernel, sized so one build runs both the small inline tests
+// and quickLD's own test dataset (quickLD/test_dataset/vcf/test_covid.vcf.gz,
+// used by src/test_fpga_covid.cpp): 5730 loci x 22554 haplotypes after
+// quickLD's site filters.  These are upper limits; smaller inputs also run.
+//   LD_MAX_K:    haplotypes per locus; 22592 = 353 64-bit words >= 22554.
+//   LD_MAX_LOCI: loci per run; 8192 >= 5730.
+// The HLS kernel and every host program must be compiled with the same values.
 #ifndef LD_MAX_K
-#define LD_MAX_K 128
+#define LD_MAX_K 22592
 #endif
 #ifndef LD_MAX_LOCI
-#define LD_MAX_LOCI 1024
+#define LD_MAX_LOCI 8192
 #endif
 #ifndef LD_POP_WIDTH
 #define LD_POP_WIDTH 64
