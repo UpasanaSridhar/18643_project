@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 # Run from this starter directory. Requires git, make and a supported Linux toolchain.
-if [[ ! -d quickLD ]]; then git clone https://github.com/pephco/quickLD.git quickLD; fi
+# quickLD is a git submodule; fetch it if it has not been checked out yet.
+if [[ ! -e quickLD/.git ]]; then git submodule update --init quickLD; fi
 cd quickLD
 ./install_blis
 ./config install blis

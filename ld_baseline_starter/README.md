@@ -55,7 +55,8 @@ Three pieces only: **quickLD** as the external CPU/GPU baseline, a **naive packe
 
 ## Contents
 
-- `scripts/setup_quickld.sh`: clone/build upstream quickLD BLIS baseline (requires network and toolchain). No quickLD source is included.
+- `quickLD/`: upstream quickLD ([pephco/quickLD](https://github.com/pephco/quickLD)) as a git submodule. Fetch it with `git submodule update --init` (or clone this repo with `--recurse-submodules`).
+- `scripts/setup_quickld.sh`: fetch the quickLD submodule if needed, then build the upstream BLIS baseline (requires network and toolchain).
 - `include/ld.hpp`, `src/ld.cpp`: class-free locus-major packed `uint64_t` arrays, a naive `gemm` (`AND + popcount`) returning a flat `uint64_t` array, and `r²`.
 - `hls/ld_config.hpp`: compile-time complete-LD and microkernel parameters.
 - `hls/ld_microkernel.hpp`, `hls/ld_top.cpp`: tiled popcount reduction and an HLS AXI top that calculates the complete LD matrix.
