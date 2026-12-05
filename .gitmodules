@@ -1,0 +1,3 @@
+[submodule "ld_baseline_starter/quickLD"]
+	path = ld_baseline_starter/quickLD
+	url = git@github.com:pephco/quickLD.git
